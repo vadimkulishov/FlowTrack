@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FlowTrack Dashboard</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e1b4b);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow:hover {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+            transform: scale(1.02);
+            transition: 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-white flex items-center justify-center p-6">
+
+<div class="w-full max-w-4xl">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-4xl font-bold tracking-wide bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+            FlowTrack
+        </h1>
+
+        <div class="text-sm text-gray-300">
+            {{ request.user.username }}
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="glass rounded-3xl p-10 glow transition-all duration-300">
+
+        {% if active_session %}
+
+            <h2 class="text-xl mb-6 text-gray-300">Active Session</h2>
+
+            <div class="text-6xl font-mono mb-8 text-center" id="timer">
+                00:00:00
+            </div>
+
+            <div class="flex justify-center gap-6">
+
+                <a href="{% url 'end_session' active_session.id %}"
+                   class="px-8 py-3 rounded-2xl bg-red-500 hover:bg-red-600 transition duration-300 font-semibold shadow-lg">
+                    End Session
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center">
+                <h2 class="text-2xl mb-8 text-gray-300">
+                    Ready to be productive?
+                </h2>
+
+                <a href="{% url 'start_session' %}"
+                   class="px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-90 transition duration-300 font-bold shadow-2xl text-lg">
+                    Start Session 🚀
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-6 mt-10">
+
+        <div class="glass p-6 rounded-2xl text-center glow">
+            <div class="text-gray-400 text-sm">Today</div>
+            <div class="text-2xl font-bold mt-2">4h 12m</div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center glow">
+            <div class="text-gray-400 text-sm">Completed Tasks</div>
+            <div class="text-2xl font-bold mt-2">7</div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center glow">
+            <div class="text-gray-400 text-sm">Focus Score</div>
+            <div class="text-2xl font-bold mt-2 text-indigo-400">92%</div>
+        </div>
+
+    </div>
+
+</div>
+
+{% if active_session %}
+<script>
+    const startTime = new Date("{{ active_session.started_at|date:'c' }}").getTime();
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = now - startTime;
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerText =
+            String(hours).padStart(2, '0') + ":" +
+            String(minutes).padStart(2, '0') + ":" +
+            String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+{% endif %}
+
+</body>
+</html>
