@@ -1,5 +1,10 @@
 # 🚀 FlowTrack
 
+[![Tests](https://github.com/vadimkulishov/FlowTrack/actions/workflows/tests.yml/badge.svg)](https://github.com/vadimkulishov/FlowTrack/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-4.2-green)](https://www.djangoproject.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
 FlowTrack --- это минималистичное web-приложение для отслеживания
 продуктивности и рабочего времени.\
 Проект разработан на Django и Python.
@@ -66,6 +71,45 @@ http://127.0.0.1:8000/
 
 ------------------------------------------------------------------------
 
+## � Тестирование
+
+FlowTrack имеет полный набор unit и интеграционных тестов.
+
+### Запустить тесты локально
+
+```bash
+# Все тесты
+python manage.py test tracker
+
+# С подробным выводом
+python manage.py test tracker --verbosity=2
+
+# С измерением покрытия кода
+pip install coverage
+coverage run --source='.' manage.py test tracker
+coverage report    # В консоль
+coverage html      # HTML отчет (htmlcov/index.html)
+```
+
+### Автоматические тесты через GitHub Actions
+
+Тесты автоматически запускаются при:
+- **Push** на ветки `main` и `feature/*`
+- **Pull Request** к веткам `main` и `develop`
+
+**Workflows:**
+- `tests.yml` — Unit тесты на Python 3.10-3.13
+- `quality.yml` — Проверка качества кода (flake8, black, pylint)
+
+📖 **Подробная документация:** см. [TESTING.md](TESTING.md)
+
+**Статистика тестов:**
+- ✅ **51 тест** - все успешны
+- ✅ **9 тестовых классов**
+- ✅ **Покрытие:** моделей, вьюх, email backend
+
+------------------------------------------------------------------------
+
 ## 🧠 Как это работает
 
 -   Пользователь входит в систему
@@ -97,3 +141,4 @@ FlowTrack создан как учебный проект для практик�
 ## 📄 Лицензия
 
 MIT License
+
