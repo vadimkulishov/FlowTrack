@@ -1,5 +1,14 @@
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+
+try:
+    import certifi
+except ImportError:
+    certifi = None
+
+# Загружаем переменные окружения из .env файла
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -112,4 +121,22 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_REDIRECT_URL = '/'
+LOGIN_URL = '/register/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+# Email Configuration
+# Для разработки используем console backend (письма выводятся в консоль)
+# Для production используйте реальный SMTP сервер
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND', 
+    'tracker.email_backend.CertifiSMTPBackend'
+)
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 465))
+# Используем SSL вместо TLS (рекомендуется для Gmail)
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'True') == 'True'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@flowtrack.local')
+EMAIL_TIMEOUT = 10  # Таймаут для SMTP подключения
