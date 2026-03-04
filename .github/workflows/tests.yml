@@ -39,17 +39,14 @@ jobs:
     
     - name: Run migrations
       run: |
-        cd flowtrack
         python manage.py migrate
     
     - name: Run Django tests
       run: |
-        cd flowtrack
         python manage.py test tracker --verbosity=2
     
     - name: Generate coverage report
       run: |
-        cd flowtrack
         coverage run --source='.' manage.py test tracker
         coverage report
         coverage html
@@ -57,7 +54,7 @@ jobs:
     - name: Upload coverage reports
       uses: codecov/codecov-action@v4
       with:
-        file: ./flowtrack/htmlcov/index.html
+        file: ./htmlcov/index.html
         flags: unittests
         fail_ci_if_error: false
       continue-on-error: true
@@ -66,7 +63,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: code-coverage-report-${{ matrix.python-version }}
-        path: flowtrack/htmlcov/
+        path: htmlcov/
       continue-on-error: true
 
   security:
