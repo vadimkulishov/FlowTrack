@@ -1,0 +1,66 @@
+name: Code Quality & Linting
+
+on:
+  push:
+    branches: [ main, feature/* ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install black isort pylint
+    
+    - name: Check code formatting with black
+      run: |
+        black --check tracker flowtrack --exclude venv || true
+      continue-on-error: true
+    
+    - name: Check import sorting with isort
+      run: |
+        isort --check-only tracker flowtrack || true
+      continue-on-error: true
+    
+    - name: Lint with pylint
+      run: |
+        pylint tracker/models.py tracker/views.py tracker/email_backend.py --disable=all --enable=E || true
+      continue-on-error: true
+
+  django-checks:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run Django checks
+      run: |
+        cd flowtrack
+        python manage.py check
+    
+    - name: Check migrations
+      run: |
+        cd flowtrack
+        python manage.py makemigrations --check --dry-run

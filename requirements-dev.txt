@@ -1,0 +1,25 @@
+# Основные зависимости (из requirements.txt)
+asgiref==3.11.1
+Django==4.2.28
+sqlparse==0.5.5
+typing_extensions==4.15.0
+python-dotenv==1.2.2
+certifi>=2024.0.0
+
+# Инструменты для тестирования
+coverage>=7.0.0
+pytest>=7.4.0
+pytest-django>=4.5.0
+
+# Проверка качества кода
+flake8>=6.0.0
+black>=23.10.0
+isort>=5.12.0
+pylint>=3.0.0
+
+# Проверка безопасности
+bandit>=1.7.5
+safety>=2.3.5
+
+# Дополнительные утилиты
+django-debug-toolbar>=4.1.0
